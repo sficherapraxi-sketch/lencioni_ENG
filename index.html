@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The 5 Dysfunctions of a Team: Team Assessment</title>
+    <style>
+        :root {
+            --praxi-blue: #002855;
+            --praxi-green: #cce97f;
+            --praxi-grey: #eef1f8;
+            --praxi-white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--praxi-grey);
+            color: #000000;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--praxi-blue);
+            color: var(--praxi-white);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .header-brand {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px;
+            min-height: calc(100vh - 60px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .card {
+            background-color: var(--praxi-white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-top: 0;
+            color: var(--praxi-blue);
+        }
+
+        p {
+            line-height: 1.4;
+            margin-top: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            margin-top: 16px;
+            background-color: var(--praxi-blue);
+            color: var(--praxi-white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn.secondary {
+            background-color: var(--praxi-green);
+            color: #000000;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .scale-legend {
+            background-color: var(--praxi-grey);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .question-block {
+            margin-bottom: 16px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            background-color: var(--praxi-grey);
+        }
+
+        .question-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .option-btn {
+            flex: 1 1 60px;
+            min-width: 50px;
+            padding: 6px 4px;
+            font-size: 13px;
+            border-radius: 4px;
+            border: 1px solid var(--praxi-blue);
+            background-color: var(--praxi-white);
+            color: #000000;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .option-btn.selected {
+            background-color: var(--praxi-blue);
+            color: var(--praxi-white);
+        }
+
+        .progress {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #333333;
+        }
+
+        .page-scale-legend {
+            font-size: 12px;
+            margin-bottom: 12px;
+            background-color: var(--praxi-grey);
+            border-radius: 6px;
+            padding: 6px 8px;
+        }
+
+        .nav-buttons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .results-section {
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .results-section h2 {
+            font-size: 18px;
+            margin-top: 0;
+            color: var(--praxi-blue);
+        }
+
+        .dimension-result {
+            margin-bottom: 10px;
+        }
+
+        .dimension-name {
+            font-weight: bold;
+        }
+
+        #chart-container {
+            margin-top: 16px;
+            background-color: var(--praxi-grey);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        #radarChart {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+        }
+
+        .download-container {
+            margin-top: 12px;
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #444444;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                position: static;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 10px;
+                min-height: auto;
+            }
+
+            .card {
+                padding: 14px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            .question-text {
+                font-size: 13px;
+            }
+
+            .options-row {
+                flex-direction: column;
+            }
+
+            .option-btn {
+                width: 100%;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-brand">PRAXI</div>
+        <div class="header-title">The 5 Dysfunctions of a Team: Team Assessment</div>
+    </div>
+
+    <div class="container">
+        <div class="card" id="intro-screen">
+            <h1>The 5 Dysfunctions of a Team: Team Assessment</h1>
+            <p>
+                Think about your team (functional or cross-functional) over the past six months and
+                respond to the following statements.
+            </p>
+            <div class="scale-legend">
+                <strong>For each statement, choose a number from 1 to 5:</strong><br />
+                1 = Never &nbsp;&nbsp; 2 = Rarely &nbsp;&nbsp; 3 = Sometimes &nbsp;&nbsp; 4 = Often &nbsp;&nbsp; 5 = Always
+            </div>
+            <button class="btn" id="start-btn">Start</button>
+        </div>
+
+        <div class="card" id="question-screen" style="display: none;">
+            <div class="progress" id="progress-text"></div>
+            <div class="page-scale-legend">
+                For each statement, choose a number from 1 to 5: 1 = Never, 2 = Rarely, 3 = Sometimes, 4 = Often, 5 = Always.
+            </div>
+            <div id="questions-container"></div>
+            <div class="nav-buttons">
+                <button class="btn secondary" id="back-btn">Back</button>
+                <button class="btn secondary" id="next-btn">Next</button>
+            </div>
+        </div>
+
+        <div class="card" id="results-screen" style="display: none;">
+            <h1>Results</h1>
+            <div class="results-section" id="results-text"></div>
+            <div id="chart-container">
+                <canvas id="radarChart" width="600" height="420"></canvas>
+            </div>
+            <div class="download-container">
+                <button class="btn" id="download-btn">Download result image</button>
+            </div>
+            <div class="footer-note">
+                Thresholds:<br />
+                &gt; 3.75 → this dysfunction is NOT a problem for the team.<br />
+                Between 3.25 and 3.74 → this dysfunction MIGHT be a problem for the team.<br />
+                &lt; 3.25 → this dysfunction SHOULD be addressed.
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const items = [
+            { num: 1, text: 'Team members admit their mistakes', dim: 'Trust' },
+            { num: 2, text: 'Team members do not get defensive when discussing problems', dim: 'Conflict' },
+            { num: 3, text: 'Team members are quick to recognize and acknowledge the contributions and successes of others', dim: 'Results' },
+            { num: 4, text: 'Team meetings are always interesting and engaging', dim: 'Conflict' },
+            { num: 5, text: 'During team meetings, the most important and/or sensitive issues are addressed first', dim: 'Conflict' },
+            { num: 6, text: 'Team members openly acknowledge each other’s areas of weakness', dim: 'Trust' },
+            { num: 7, text: 'Team members express their opinions even when they differ from those of others', dim: 'Conflict' },
+            { num: 8, text: 'Team members are not reluctant to provide critical feedback on other members’ unproductive behaviours', dim: 'Accountability' },
+            { num: 9, text: 'The team has a reputation for being a “high-performing” team', dim: 'Results' },
+            { num: 10, text: 'Team members do not hesitate to ask others for help', dim: 'Trust' },
+            { num: 11, text: 'At the end of meetings, team members are confident that everyone will commit to the agreed-upon decisions', dim: 'Commitment' },
+            { num: 12, text: 'During discussions, team members invest time and effort in understanding the logic and reasons behind their colleagues’ positions', dim: 'Conflict' },
+            { num: 13, text: 'Team members ask others to contribute regardless of their specific areas of responsibility', dim: 'Trust' },
+            { num: 14, text: 'When the team fails to achieve a common goal, everyone feels responsible for improving the team’s performance', dim: 'Results' },
+            { num: 15, text: 'Team members are willing to sacrifice individual results for the sake of the team’s performance', dim: 'Results' },
+            { num: 16, text: 'Team members frequently discuss issues related to their respective areas of responsibility with one another', dim: 'Accountability' },
+            { num: 17, text: 'Team members recognize each other’s expertise and trust one another’s skills and experience', dim: 'Trust' },
+            { num: 18, text: 'Team members encourage and facilitate the expression of everyone’s opinions', dim: 'Conflict' },
+            { num: 19, text: 'Team meetings are always “useful” and not seen as a waste of time', dim: 'Commitment' },
+            { num: 20, text: 'Team members are genuinely interested in understanding each other’s approaches and work methods', dim: 'Accountability' },
+            { num: 21, text: 'Team members feel a sense of responsibility to encourage “low performers”', dim: 'Accountability' },
+            { num: 22, text: 'Team members apologize to one another spontaneously and sincerely', dim: 'Trust' },
+            { num: 23, text: 'Team members are not afraid to speak up and “think outside the box”', dim: 'Conflict' },
+            { num: 24, text: 'The team has a clear direction and priorities', dim: 'Commitment' },
+            { num: 25, text: 'Team members do not seek individual recognition for their contributions', dim: 'Results' },
+            { num: 26, text: 'All team members adhere to the same high standards', dim: 'Accountability' },
+            { num: 27, text: 'When there is a disagreement, team members do not ignore it but address it before moving on', dim: 'Conflict' },
+            { num: 28, text: 'The team is aligned on common goals', dim: 'Commitment' },
+            { num: 29, text: 'The team consistently achieves its goals', dim: 'Results' },
+            { num: 30, text: 'The team makes decisions even when it doesn’t have all the information', dim: 'Commitment' },
+            { num: 31, text: 'Team members value collective success over individual success', dim: 'Results' },
+            { num: 32, text: 'Team members are willing to appear vulnerable to others', dim: 'Trust' },
+            { num: 33, text: 'Team members feel comfortable discussing', dim: 'Trust' },
+            { num: 34, text: 'The team adheres to decisions made collectively', dim: 'Commitment' },
+            { num: 35, text: 'Team members consistently and tenaciously follow through on their promises and commitments', dim: 'Accountability' },
+            { num: 36, text: 'Team members spontaneously offer constructive feedback', dim: 'Accountability' },
+            { num: 37, text: 'Team members place little importance on titles and status', dim: 'Results' },
+            { num: 38, text: 'Team members support group decisions even if they initially disagree with them', dim: 'Commitment' },
+        ];
+
+        const interpretationTexts = {
+            'Trust': 'Teams scoring high in this area show openness, psychological safety, and a willingness to acknowledge limitations. Members feel comfortable admitting mistakes, asking for help, and sharing concerns without fear of judgment. A low score indicates that the team may struggle with vulnerability, rely heavily on self-protection behaviours, or avoid acknowledging weaknesses — all of which undermine collaboration.',
+            'Conflict': 'A strong score suggests that the team engages in healthy, constructive debate. Members challenge ideas openly, express differing opinions, and address issues quickly rather than letting them linger. A low score points to an environment where disagreement is avoided, discussions remain superficial, or tension is hidden, reducing the quality of decisions and slowing team progress.',
+            'Commitment': 'Teams with high scores show alignment, clarity, and buy-in. Decisions are made confidently, and members leave discussions knowing what has been agreed and what comes next. A low score suggests that ambiguity remains after meetings, decisions are not fully shared or supported, or people hesitate to commit because concerns have not been discussed openly.',
+            'Accountability': 'A strong score reflects a culture where expectations are clear, standards are shared, and members hold each other accountable for behaviours and results. A low score may indicate discomfort in giving feedback, inconsistent standards across the team, or reluctance to address performance issues — all of which reduce collective discipline.',
+            'Results': 'High-scoring teams prioritize collective outcomes above individual recognition or departmental goals. They maintain focus on shared objectives and monitor progress consistently. A low score suggests that personal agendas, status, or functional priorities may take precedence, weakening the team\'s ability to achieve strong and consistent results.'
+        };
+
+        const pageSize = 5;
+        const totalPages = Math.ceil(items.length / pageSize);
+        let currentPage = 1;
+        const responses = {};
+
+        const introScreen = document.getElementById('intro-screen');
+        const questionScreen = document.getElementById('question-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const backBtn = document.getElementById('back-btn');
+        const progressText = document.getElementById('progress-text');
+        const questionsContainer = document.getElementById('questions-container');
+        const resultsText = document.getElementById('results-text');
+        const downloadBtn = document.getElementById('download-btn');
+        let radarChartInstance = null;
+
+        function scrollTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getItemsForPage(page) {
+            const startIndex = (page - 1) * pageSize;
+            const endIndex = startIndex + pageSize;
+            return items.slice(startIndex, endIndex);
+        }
+
+        function renderPage(page) {
+            const pageItems = getItemsForPage(page);
+            questionsContainer.innerHTML = '';
+            progressText.textContent = `Page ${page} of ${totalPages}`;
+
+            pageItems.forEach((item) => {
+                const block = document.createElement('div');
+                block.className = 'question-block';
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.textContent = item.num + '. ' + item.text;
+
+                const optionsRow = document.createElement('div');
+                optionsRow.className = 'options-row';
+
+                for (let value = 1; value <= 5; value++) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.textContent = value;
+
+                    if (responses[item.num] === value) {
+                        btn.classList.add('selected');
+                    }
+
+                    btn.addEventListener('click', () => {
+                        responses[item.num] = value;
+                        Array.from(optionsRow.children).forEach((child) => {
+                            child.classList.remove('selected');
+                        });
+                        btn.classList.add('selected');
+
+                        const unanswered = pageItems.some((pi) => !responses[pi.num]);
+                        if (!unanswered) {
+                            if (currentPage < totalPages) {
+                                currentPage++;
+                                renderPage(currentPage);
+                            } else {
+                                showResults();
+                            }
+                        }
+                    });
+
+                    optionsRow.appendChild(btn);
+                }
+
+                block.appendChild(qText);
+                block.appendChild(optionsRow);
+                questionsContainer.appendChild(block);
+            });
+
+            scrollTop();
+        }
+
+        function computeResults() {
+            const dims = ['Trust', 'Conflict', 'Commitment', 'Accountability', 'Results'];
+            const dimScores = {
+                'Trust': [],
+                'Conflict': [],
+                'Commitment': [],
+                'Accountability': [],
+                'Results': []
+            };
+
+            items.forEach((item) => {
+                const value = responses[item.num];
+                if (value != null) {
+                    dimScores[item.dim].push(value);
+                }
+            });
+
+            const dimAverages = {};
+            dims.forEach((d) => {
+                const arr = dimScores[d];
+                const avg = arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+                dimAverages[d] = avg;
+            });
+
+            const allScores = Object.values(dimAverages);
+            const overallAvg = allScores.length ? allScores.reduce((a, b) => a + b, 0) / allScores.length : 0;
+
+            return { dimAverages, overallAvg };
+        }
+
+        function getLevel(score) {
+            if (score > 3.75) return 'This dysfunction is NOT a problem for the team.';
+            if (score >= 3.25 && score <= 3.74) return 'This dysfunction MIGHT be a problem for the team.';
+            return 'This dysfunction SHOULD be addressed.';
+        }
+
+        function showResults() {
+            questionScreen.style.display = 'none';
+            resultsScreen.style.display = 'block';
+            scrollTop();
+
+            const { dimAverages, overallAvg } = computeResults();
+            const dims = ['Trust', 'Conflict', 'Commitment', 'Accountability', 'Results'];
+
+            resultsText.innerHTML = '';
+
+            const overallP = document.createElement('p');
+            overallP.innerHTML = `<strong>Overall average score:</strong> ${overallAvg.toFixed(2)}`;
+            resultsText.appendChild(overallP);
+
+            dims.forEach((dim) => {
+                const avg = dimAverages[dim];
+                const level = getLevel(avg);
+
+                const div = document.createElement('div');
+                div.className = 'dimension-result';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'dimension-name';
+                nameSpan.textContent = `${dim}: `;
+
+                const scoreSpan = document.createElement('span');
+                scoreSpan.textContent = avg.toFixed(2) + ' – ' + level;
+
+                const textP = document.createElement('p');
+                textP.textContent = interpretationTexts[dim];
+
+                div.appendChild(nameSpan);
+                div.appendChild(scoreSpan);
+                div.appendChild(document.createElement('br'));
+                div.appendChild(textP);
+
+                resultsText.appendChild(div);
+            });
+
+            renderRadarChart(dimAverages);
+        }
+
+        function renderRadarChart(dimAverages) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            const labels = ['Trust', 'Conflict', 'Commitment', 'Accountability', 'Results'];
+            const data = labels.map((l) => dimAverages[l] || 0);
+
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Average score',
+                        data: data,
+                        backgroundColor: 'rgba(0, 40, 85, 0.2)',
+                        borderColor: 'rgba(0, 40, 85, 1)',
+                        pointBackgroundColor: 'rgba(0, 40, 85, 1)',
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                font: {
+                                    size: 10
+                                }
+                            }
+                        }
+                    },
+                    layout: {
+                        padding: 20
+                    },
+                    scales: {
+                        r: {
+                            suggestedMin: 1,
+                            suggestedMax: 5,
+                            ticks: {
+                                stepSize: 1,
+                                backdropColor: 'rgba(0,0,0,0)',
+                                font: {
+                                    size: 9
+                                }
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 10
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 40, 85, 0.3)'
+                            },
+                            angleLines: {
+                                color: 'rgba(0, 40, 85, 0.3)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function downloadImage() {
+            const canvas = document.getElementById('radarChart');
+            const link = document.createElement('a');
+            link.download = 'team_assessment_result.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        startBtn.addEventListener('click', () => {
+            introScreen.style.display = 'none';
+            questionScreen.style.display = 'block';
+            currentPage = 1;
+            renderPage(currentPage);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const pageItems = getItemsForPage(currentPage);
+            const unanswered = pageItems.some((pi) => !responses[pi.num]);
+            if (unanswered) {
+                alert('Please answer all statements on this page before continuing.');
+                return;
+            }
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderPage(currentPage);
+            } else {
+                showResults();
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPage(currentPage);
+            }
+        });
+
+        downloadBtn.addEventListener('click', downloadImage);
+    </script>
+</body>
+</html>
